@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fade up */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gold rule */
+.gold-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,169,110,0.6), transparent);
+}
+
+/* Gallery card */
+.gallery-card .card-img {
+  transition: transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.gallery-card:hover .card-img {
+  transform: scale(1.07);
+}
+.gallery-card .card-overlay {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.gallery-card:hover .card-overlay {
+  opacity: 1;
+}
+
+/* Hero gradient — adapts with dark mode via CSS class */
+.hero-gradient {
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(200,169,110,0.07) 0%, transparent 70%);
+}
+.dark .hero-gradient {
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(200,169,110,0.04) 0%, transparent 70%);
+}
+
+/* Theme toggle icon swap */
+.theme-icon-sun,
+.theme-icon-moon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+.theme-icon-sun  { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-icon-moon { opacity: 0; transform: rotate(90deg) scale(0.6); }
+.dark .theme-icon-sun  { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+.dark .theme-icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+/* Lens form input */
+.lens-input {
+  background: transparent;
+  border-bottom: 1px solid;
+  padding: 0.75rem 0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.875rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
